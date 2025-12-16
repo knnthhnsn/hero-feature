@@ -1,0 +1,272 @@
+/* Shared/Standalone Styles */
+@font-face {
+    font-family: 'Silver Forte Grunge';
+    src: url('../../assets/fonts/Silver Forte GrungeDEMO.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Simple Grunge';
+    src: url('../../assets/fonts/Simple Grunge.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --bg-dark: #24201A;
+    --bg-light: #E0E0E0;
+    --accent-orange: #FF5500;
+    --text-white: #F5F5F5;
+    --text-black: #121212;
+    --font-heading: 'Anton', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --container-width: 1200px;
+    --gutter: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* End Shared */
+
+/* Hero sektion med bro og sol */
+
+.vv-hero-bridge {
+    position: relative;
+    height: 110vh;
+    /* større hero, så man ser farveskiftet længere */
+    overflow: hidden;
+    background: rgb(var(--hero-r), var(--hero-g), var(--hero-b));
+    color: #ffffff;
+    z-index: 1;
+}
+
+/* 
+   Kilde: W3Schools - CSS Variables 
+   Link: https://www.w3schools.com/css/css3_variables.asp 
+*/
+
+
+
+/* indre layout: tekst + layers */
+.vv-hero-bridge__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 9rem 8vw 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* tekst-lag – ligger øverst */
+.vv-hero-bridge__content {
+    position: relative;
+    z-index: 5;
+    max-width: 520px;
+}
+
+.vv-hero-bridge__title {
+    font-family: "Silver Forte Grunge", sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    /* Øget minimum for læsbarhed, men stadig skalerbar */
+    line-height: 1.02;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .vv-hero-bridge__title {
+        font-size: 1.8rem;
+        /* Fastlåst mindre størrelse på små skærme */
+    }
+
+    .vv-hero-bridge__text {
+        font-size: 0.85rem;
+        max-width: 100%;
+        /* Udnyt bredden */
+        /* Outline/Shadow effekt for bedre læsbarhed på mobil baggrund pga solen i baggrunden */
+        text-shadow:
+            -1px -1px 0 var(--accent-orange),
+            1px -1px 0 var(--accent-orange),
+            -1px 1px 0 var(--accent-orange),
+            1px 1px 0 var(--accent-orange);
+    }
+}
+
+.vv-hero-bridge__text {
+    font-family: "Simple Grunge", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    max-width: 280px;
+    margin-bottom: 1.2rem;
+    z-index: 5;
+}
+
+.vv-hero-bridge__button {
+    display: inline-block;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Solen */
+.vv-hero-bridge__sun {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(40vw, 420px);
+    /* samme størrelse som før */
+    height: auto;
+
+    z-index: 0;
+    pointer-events: none;
+
+    opacity: 1;
+    /* styres af JS ved scroll */
+    transition: opacity 0.25s linear;
+}
+
+
+/* Bro-lag – gentages vandret, begrænset højde */
+.vv-hero-bridge__bridge {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    /* fylder hele bredden */
+    height: min(60vh, 380px);
+    /* max-højde, så den ikke æder hele solen på brede skærme */
+    background-image: url("../../assets/images/volume-hero/bro.png");
+    background-repeat: repeat-x;
+    /* gentag sidelæns */
+    background-position: bottom center;
+    /* hold buen nede i bunden */
+    background-size: auto 100%;
+    /* højde styres af container, bredde skaleres og gentages */
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Overlay-bro, ligger oven på den første */
+.vv-hero-bridge__bridge--overlay {
+    background-image: url("../../assets/images/volume-hero/bro2.png");
+    opacity: 0;
+    /* starter usynlig */
+    /* samme layout som den normale bro arves fra .vv-hero-bridge__bridge */
+}
+
+
+/* Biler der kører over broen */
+
+.vv-hero-bridge__car {
+    position: absolute;
+    z-index: 3;
+    /* over broen, men under tekst */
+    pointer-events: none;
+}
+
+/* højde: lidt OVER broen, i det orange, og -5px som du fandt */
+.vv-hero-bridge__car--left,
+.vv-hero-bridge__car--right {
+    bottom: calc(min(60vh, 380px) - 5px);
+}
+
+/* størrelse på bilen */
+.vv-hero-bridge__car img {
+    width: 90px;
+    height: auto;
+}
+
+/* venstre → højre (Speedet op) */
+.vv-hero-bridge__car--left {
+    left: -250px;
+    /* Start længere ude */
+    animation: vv-car-left 7s linear infinite;
+    /* Hurtigere: 12s -> 7s */
+}
+
+/* højre → venstre (Speedet op + Fixet retning) */
+.vv-hero-bridge__car--right {
+    right: -250px;
+    /* Start længere ude */
+    animation: vv-car-right 9s linear infinite;
+    /* Hurtigere: 17s -> 9s */
+}
+
+/* Left → Right delays (justeret lidt til hurtigere flow) */
+.vv-hero-bridge__car--left:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.vv-hero-bridge__car--left:nth-of-type(2) {
+    animation-delay: 3s;
+}
+
+.vv-hero-bridge__car--left:nth-of-type(3) {
+    animation-delay: 5.5s;
+}
+
+.vv-hero-bridge__car--left:nth-of-type(4) {
+    animation-delay: 8s;
+}
+
+@keyframes vv-car-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 500px));
+        /* Kør HELT igennem + buffer */
+    }
+}
+
+/* Right → Left delays */
+.vv-hero-bridge__car--right:nth-of-type(1) {
+    animation-delay: 1s;
+}
+
+.vv-hero-bridge__car--right:nth-of-type(2) {
+    animation-delay: 4s;
+}
+
+.vv-hero-bridge__car--right:nth-of-type(3) {
+    animation-delay: 7s;
+}
+
+.vv-hero-bridge__car--right:nth-of-type(4) {
+    animation-delay: 10s;
+}
+
+@keyframes vv-car-right {
+    0% {
+        /* Fjernet scaleX(-1) da bruger sagde de vendte forkert */
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-100vw - 500px));
+        /* Kør HELT igennem til venstre + buffer */
+    }
+}
